@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: Demo Store API
+  version: 2.0.0
+paths:
+  /products:
+    get:
+      parameters:
+        - name: page
+          in: query
+          required: true
+          schema: {type: string}
+        - name: limit
+          in: query
+          required: false
+          schema: {type: integer}
+      responses:
+        '200':
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: integer}
+                        name: {type: string}
+        '201': {description: Created}
+  /orders:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, quantity]
+              properties:
+                productId: {type: integer}
+                quantity: {type: integer}
+      responses:
+        '201': {description: Created}
